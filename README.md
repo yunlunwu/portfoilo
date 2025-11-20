@@ -23,4 +23,4 @@ yarn lint
 ### Customize configuration
 See [Configuration Reference](https://cli.vuejs.org/config/).
 
-node version: v22.17.1
+### node version: v22.17.1
