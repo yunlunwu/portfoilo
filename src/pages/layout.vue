@@ -4,13 +4,17 @@
     <my-header></my-header>
   </div>
   <div class="main">
-    <keep-alive>
-      <router-view v-if="$route.meta.keepAlive">
-      </router-view>
-    </keep-alive>
+    <transition name="fade-transform" mode="out-in">
+      <keep-alive>
+        <router-view v-if="$route.meta.keepAlive">
+        </router-view>
+      </keep-alive>
+    </transition>
 
-    <router-view v-if="!$route.meta.keepAlive">
-    </router-view>
+    <transition name="fade-transform" mode="out-in">
+      <router-view v-if="!$route.meta.keepAlive">
+      </router-view>
+    </transition>
   </div>
   <my-footer></my-footer>
 </div>
@@ -58,5 +62,21 @@ export default {
 .main {
   position: relative;
   overflow: hidden;
+}
+
+/* Page Transitions */
+.fade-transform-enter-active,
+.fade-transform-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.fade-transform-enter {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.fade-transform-leave-to {
+  opacity: 0;
+  transform: translateX(20px);
 }
 </style>
