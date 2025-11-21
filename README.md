@@ -1,4 +1,4 @@
-# portfolio
+# AaronWu's Portfolio
 
 ## Project setup
 ```
