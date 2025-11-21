@@ -17,7 +17,7 @@
     "@vuelidate/validators": "^2.0.0-alpha.26",
     "babel-polyfill": "^6.26.0",
     "core-js": "^3.6.5",
-    "css-loader": "^6.5.1",
+    "css-loader": "^5.2.7",
     "js-cookie": "^3.0.1",
     "vue": "^2.6.11",
     "vue-analytics": "^5.22.1",
