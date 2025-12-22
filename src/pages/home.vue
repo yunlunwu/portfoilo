@@ -84,7 +84,7 @@
                 <span class="highlight">01.</span> About Me
               </h2>
               <p class="text-body-1 text-md-h6 grey--text text--lighten-3 leading-relaxed font-weight-light">
-                I'm a passionate <span class="highlight-text">Front-End Developer</span> specializing in creating 
+                I'm a passionate <span class="badge-container"><span class="badge-text">Front-End Developer</span></span> specializing in creating 
                 digital experiences that live on the web. My interest in web development started back when I decided to try editing custom Tumblr themes — turns out hacking together HTML & CSS is fun!
               </p>
               <p class="text-body-1 text-md-h6 grey--text text--lighten-3 leading-relaxed font-weight-light mt-4">
@@ -461,6 +461,61 @@ export default {
     background: rgba(100, 255, 218, 0.5);
   }
 }
+
+.badge-container {
+  background-color: rgba(255, 255, 255, 0.1);
+  display: inline-flex;
+  padding: 4px 8px;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border-radius: 8px;
+  overflow: visible;
+  position: relative;
+  border: 1px solid transparent;
+  clip-path: inset(0 0 0 0 round 8px);
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 70px;
+    height: 4px;
+    aspect-ratio: 50 / 1;
+    position: absolute;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(255, 110, 201, 0.3) 20%,
+      #ff6ec9 50%,
+      rgba(255, 110, 201, 0.3) 80%,
+      transparent 100%
+    );
+    offset-path: border-box;
+    offset-anchor: 60% 60%;
+    animation: trailJourney 2s infinite linear;
+    will-change: offset-distance;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .badge-text {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 16px;
+    color: #fff;
+    position: relative;
+    z-index: 2;
+  }
+}
+
+@keyframes trailJourney {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}+
 
 .leading-relaxed {
   line-height: 1.8;
