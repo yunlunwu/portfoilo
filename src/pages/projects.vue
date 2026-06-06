@@ -96,37 +96,33 @@ export default {
     return {
       projects: [
         {
+          title: "TW-rubbish-truck-map",
+          description: "Fed up with how hard it was to time the garbage truck in Taiwan, I built a map to track the trucks near my home. Dual-city (Taipei/New Taipei), merging real-time GPS data with schedule data to show nearby trucks and arrival times. Separate desktop and mobile layouts.",
+          image: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+          technologies: ["React", "Vite", "Leaflet", "Real-time GPS"],
+          demoLink: "https://tw-truck-map.vercel.app/"
+        },
+        {
+          title: "Notebook-APP",
+          description: "Full-stack note-taking app built with React, TypeScript, and Vite. Demonstrates component-driven architecture, custom hooks, and end-to-end ownership across UI, REST API, and database design.",
+          image: "https://images.unsplash.com/photo-1517842645767-c639042777db?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+          technologies: ["React", "TypeScript", "Vite", "REST API"],
+          demoLink: "https://notebook-app-aawu.vercel.app/"
+        },
+        {
+          title: "Weather-APP",
+          description: "A modern, responsive application built with React, TypeScript, and Vite, providing real-time weather updates and a 14-day forecast for cities worldwide. It features a clean, dynamic UI with day/night modes, location search, and is powered by the Open-Meteo API.",
+          image: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+          technologies: ["React", "TypeScript", "Vite", "Open-Meteo API"],
+          demoLink: "https://weather-app-aawu.vercel.app/"
+        },
+        {
           title: "Portfolio Website",
           description: "A personal portfolio website built with Vue.js and Vuetify, featuring a modern dark theme, glassmorphism design, and smooth animations.",
           image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
           technologies: ["Vue.js", "Vuetify", "SCSS", "Responsive Design"],
-          demoLink: "/",
-          repoLink: "https://github.com/yunlunwu/portfolio"
+          demoLink: "https://aaronwu-portfolio.vercel.app/",
         },
-        {
-          title: "E-Commerce Dashboard",
-          description: "A comprehensive dashboard for managing online stores, including inventory management, order tracking, and sales analytics visualization.",
-          image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1302&q=80",
-          technologies: ["Vue.js", "Vuex", "Chart.js", "Firebase"],
-          demoLink: "#",
-          repoLink: "#"
-        },
-        {
-          title: "Task Management App",
-          description: "A productivity application that helps users organize tasks with drag-and-drop functionality, deadlines, and collaborative features.",
-          image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1352&q=80",
-          technologies: ["Vue.js", "Node.js", "MongoDB", "Socket.io"],
-          demoLink: "#",
-          repoLink: "#"
-        },
-        {
-          title: "Weather Forecast",
-          description: "A beautiful weather application providing real-time forecasts, location-based weather data, and interactive maps.",
-          image: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=700&q=60",
-          technologies: ["Vue.js", "OpenWeather API", "Leaflet", "PWA"],
-          demoLink: "#",
-          repoLink: "#"
-        }
       ]
     };
   }

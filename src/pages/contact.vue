@@ -48,17 +48,6 @@
               </div>
             </v-card>
 
-            <v-card class="glass-card pa-6" elevation="0" href="https://facebook.com/wuyunlun" target="_blank">
-              <div class="d-flex align-center">
-                <div class="icon-box mr-4">
-                  <v-icon color="#1877f2" size="28">mdi-facebook</v-icon>
-                </div>
-                <div>
-                  <div class="text-subtitle-2 grey--text">Facebook</div>
-                  <div class="text-body-1 white--text font-weight-medium">Aaron Wu</div>
-                </div>
-              </div>
-            </v-card>
           </div>
         </v-col>
 

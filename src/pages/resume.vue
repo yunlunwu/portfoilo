@@ -132,38 +132,38 @@ export default {
     return {
       educations: [
         {
+          year: '2020',
+          title: 'The University of Queensland',
+          description: 'Bachelor of Software Engineering (Honours)<br>• Member of student council<br>• Member of UQ TASIA team<br>• Member of BSA (Brisbane student association)<br>• Engineering Undergraduate society (EUS) member'
+        },
+        {
           year: '2015',
           title: 'IES Foundation (Brisbane, AU)',
           description: 'Laid the information technology foundation before entering University.'
-        },
-        {
-          year: '2020',
-          title: 'The University of Queensland',
-          description: 'Bachelor of Software Engineering (Honours)<br>• Member of student council<br>• Member of UQ TASIA team<br>• Member of BSA (Brisbane student association)<br>• Engineering Undergraduate society (EUS) member' 
         }
       ],
       experience: [
         {
-          year: '2016',
-          title: 'Australia Post',
-          description: 'Counter staff - Customer service and logistics management.'
-        },
-        {
-          year: '2019',
-          title: 'Front-end Developer',
-          description: 'SPACE Platform company, AU - Collaborated with stakeholders during development processes to confirm creative proposals and design best practices.'
+          year: '2024',
+          title: 'Senior Frontend Developer — Gamania Digital Entertainment',
+          description: 'Built a design system (design tokens, shared component library, Storybook) that product teams build on, and shipped a public TypeScript SDK with TS-Doc — stable API contracts and a clean public surface for third-party integrators. Owned the hidol.com frontend end-to-end with Vue 3, TypeScript, and Nuxt 3, managing build tooling and CI/CD. Led technical decisions on architecture, reusability, and best practices. Improved Core Web Vitals (LCP, CLS, INP) and sustained 400-600 weekly active users.'
         },
         {
           year: '2020',
-          title: 'Web Developer',
-          description: 'Rainbow tech company, Taiwan - Undertake company website development and maintenance.'
+          title: 'Frontend Web Developer — Rainbow tech company, Taiwan',
+          description: 'Built design systems with shared React/Vue components and Storybook across multiple product surfaces, reducing repeated engineering effort. Designed and built 3-5 Golang microservices on Docker + Kubernetes — owning service boundaries and API contracts. Built data dashboards and back-office systems with Vue 2/3 and Nuxt.js, conducted code reviews, and increased debugging efficiency by 100% with Vue-Jest test automation.'
+        },
+        {
+          year: '2019',
+          title: 'Frontend Developer (Internship) — SPACE Platform, Brisbane, AU',
+          description: 'Built PWA web apps with high performance and offline capabilities, delivering features for both mobile and desktop with HTML, CSS, and JavaScript. Supported app functionality and infrastructure using Fingerprint, AWS, and Linux.'
         }
       ],
       frontendSkills: [
-        "JavaScript (ES6+)", "HTML5 & CSS3", "Vue.js / Nuxt.js", "Vuetify / Tailwind", "React", "PWA"
+        "React", "TypeScript / JavaScript", "Vue 2/3 / Nuxt.js", "Storybook / Design Systems", "Tailwind / Vuetify", "PWA"
       ],
       backendSkills: [
-        "Python", "Java", "PHP", "C Language", "Linux / Docker / Nginx", "Matlab / Machine Learning"
+        "Node.js / NestJS", "RESTful APIs", "Golang Microservices", "PostgreSQL / MySQL", "AWS / Docker / Kubernetes", "GitLab CI/CD"
       ]
     };
   }
