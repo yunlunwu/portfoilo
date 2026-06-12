@@ -1,20 +1,16 @@
 <template>
   <v-container fluid class="projects-container py-16">
     <!-- Animated Background -->
-    <div class="background-animation">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
-      <div class="grid-overlay"></div>
-    </div>
+    <cyber-background />
 
     <v-container class="relative">
       <v-row justify="center" class="mb-12">
-        <v-col cols="12" class="text-center">
-          <h1 class="text-h3 font-weight-bold mb-4 white--text gradient-text">
+        <v-col cols="12" class="text-center" v-reveal>
+          <div class="section-tag font-mono mb-3">// DEPLOYMENTS · SELECTED WORK</div>
+          <h1 class="text-h3 font-weight-bold mb-4 holo-text">
             My Projects
           </h1>
-          <p class="text-h6 grey--text text--lighten-1">
+          <p class="text-h6 subtitle-text font-weight-light">
             Here are some of the projects I've worked on.
           </p>
         </v-col>
@@ -30,7 +26,8 @@
           class="d-flex"
         >
           <v-card
-            class="project-card glass-card flex-grow-1 d-flex flex-column"
+            v-reveal="{ delay: (index % 3) * 120 }"
+            class="project-card glass-card hud-corners flex-grow-1 d-flex flex-column"
             elevation="0"
           >
             <div class="card-decoration"></div>
@@ -38,9 +35,12 @@
               :src="project.image"
               height="200"
               class="white--text align-end project-image"
-              gradient="to bottom, rgba(0,0,0,.1), rgba(0,0,0,.8)"
+              gradient="to bottom, rgba(5,5,16,.15), rgba(5,5,16,.9)"
             >
-              <v-card-title class="text-h5 font-weight-bold">{{ project.title }}</v-card-title>
+              <v-card-title class="text-h5 font-weight-bold project-title">
+                <span class="font-mono project-index mr-2">0{{ index + 1 }}</span>
+                {{ project.title }}
+              </v-card-title>
             </v-img>
 
             <v-card-text class="flex-grow-1 pt-4">
@@ -49,14 +49,13 @@
                   v-for="tech in project.technologies"
                   :key="tech"
                   x-small
-                  color="#64ffda"
                   outlined
-                  class="mr-1 mb-1 glass-chip"
+                  class="mr-1 mb-1 tech-chip font-mono"
                 >
                   {{ tech }}
                 </v-chip>
               </div>
-              <p class="grey--text text--lighten-2 text-body-1 font-weight-light">
+              <p class="body-text text-body-1 font-weight-light">
                 {{ project.description }}
               </p>
             </v-card-text>
@@ -67,9 +66,9 @@
                 :href="project.demoLink"
                 target="_blank"
                 text
-                class="action-btn"
+                class="action-btn font-mono"
               >
-                <v-icon left small>mdi-open-in-new</v-icon> Live Demo
+                <v-icon left small>mdi-open-in-new</v-icon> LIVE DEMO
               </v-btn>
               <v-spacer></v-spacer>
               <v-btn
@@ -90,8 +89,13 @@
 </template>
 
 <script>
+import CyberBackground from "@/components/cyberBackground.vue";
+
 export default {
   name: "Projects",
+  components: {
+    CyberBackground,
+  },
   data() {
     return {
       projects: [
@@ -118,7 +122,7 @@ export default {
         },
         {
           title: "Portfolio Website",
-          description: "A personal portfolio website built with Vue.js and Vuetify, featuring a modern dark theme, glassmorphism design, and smooth animations.",
+          description: "A personal portfolio website built with Vue.js and Vuetify, featuring a futuristic cyber-HUD dark theme, holographic gradients, and smooth animations.",
           image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
           technologies: ["Vue.js", "Vuetify", "SCSS", "Responsive Design"],
           demoLink: "https://aaronwu-portfolio.vercel.app/",
@@ -134,73 +138,7 @@ export default {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
-  background-color: #0a192f;
-}
-
-/* Animated Background - Shared */
-.background-animation {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  overflow: hidden;
-  
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.4;
-    animation: float 20s infinite ease-in-out;
-  }
-  
-  .orb-1 {
-    width: 400px;
-    height: 400px;
-    background: #64ffda;
-    top: -100px;
-    left: -100px;
-    animation-delay: 0s;
-  }
-  
-  .orb-2 {
-    width: 300px;
-    height: 300px;
-    background: #bd34fe;
-    bottom: 10%;
-    right: -50px;
-    animation-delay: -5s;
-  }
-  
-  .orb-3 {
-    width: 200px;
-    height: 200px;
-    background: #00b4d8;
-    top: 40%;
-    left: 40%;
-    animation-delay: -10s;
-  }
-  
-  .grid-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
-    z-index: 1;
-  }
-}
-
-@keyframes float {
-  0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(50px, 50px); }
-  50% { transform: translate(0, 100px); }
-  75% { transform: translate(-50px, 50px); }
+  background-color: #050510;
 }
 
 .relative {
@@ -208,73 +146,103 @@ export default {
   z-index: 2;
 }
 
-.gradient-text {
-  background: linear-gradient(to right, #fff, #94a3b8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.section-tag {
+  color: #5b6585;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+}
+
+.subtitle-text {
+  color: #9aa6c8;
+}
+
+.body-text {
+  color: #9aa6c8 !important;
 }
 
 .glass-card {
-  background: rgba(17, 34, 64, 0.75) !important;
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
+  background: rgba(13, 18, 38, 0.6) !important;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(140, 160, 220, 0.14);
+  border-radius: 4px;
   position: relative;
   overflow: hidden;
   transition: all 0.3s ease;
-  
+
   &:hover {
     transform: translateY(-10px);
-    border-color: rgba(100, 255, 218, 0.3);
-    background: rgba(17, 34, 64, 0.9) !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    
+    border-color: rgba(0, 229, 255, 0.4);
+    background: rgba(13, 18, 38, 0.9) !important;
+    box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.6), 0 0 40px -15px rgba(0, 229, 255, 0.35);
+
     .project-image {
       transform: scale(1.05);
+      filter: saturate(1.3) hue-rotate(-8deg);
+    }
+
+    .project-index {
+      color: #00e5ff;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.7);
     }
   }
-  
+
   .card-decoration {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 2px;
-    background: linear-gradient(to right, #64ffda, #bd34fe);
+    background: linear-gradient(to right, #00e5ff, #b16cff, #ff2bd6);
     opacity: 0;
     transition: opacity 0.3s ease;
+    z-index: 4;
   }
-  
+
   &:hover .card-decoration {
     opacity: 1;
   }
 }
 
 .project-image {
-  transition: transform 0.5s ease;
+  transition: transform 0.5s ease, filter 0.5s ease;
 }
 
-.glass-chip {
-  background: rgba(100, 255, 218, 0.1) !important;
-  border-color: rgba(100, 255, 218, 0.3) !important;
-  color: #64ffda !important;
+.project-title {
+  font-family: 'Space Grotesk', sans-serif;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.project-index {
+  font-size: 0.85rem;
+  color: rgba(0, 229, 255, 0.6);
+  transition: all 0.3s ease;
+}
+
+.tech-chip {
+  background: rgba(0, 229, 255, 0.07) !important;
+  border-color: rgba(0, 229, 255, 0.35) !important;
+  color: #00e5ff !important;
+  letter-spacing: 0.5px;
 }
 
 .action-btn {
-  color: #64ffda !important;
+  color: #00e5ff !important;
   text-transform: none;
-  letter-spacing: 0.5px;
-  
+  letter-spacing: 1.5px;
+  font-size: 0.75rem !important;
+
   &:hover {
-    background: rgba(100, 255, 218, 0.1);
+    background: rgba(0, 229, 255, 0.1);
+    box-shadow: 0 0 18px -5px rgba(0, 229, 255, 0.4);
   }
 }
 
 .action-btn-icon {
-  color: #a8b2d1 !important;
-  
+  color: #9aa6c8 !important;
+
   &:hover {
-    color: #64ffda !important;
+    color: #00e5ff !important;
+    filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.7));
   }
 }
 </style>

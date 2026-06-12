@@ -3,6 +3,9 @@ import App from './App.vue'
 import router from './router'
 import vuetify from './plugins/vuetify'
 import '@mdi/font/css/materialdesignicons.css'
+import reveal from './directives/reveal'
+
+Vue.directive('reveal', reveal)
 // import store from './store'
 // import i18n from './lang'
 // import VueAnalytics from 'vue-analytics'

@@ -1,299 +1,114 @@
 <template>
-  <v-layout row justify-center align-center wrap class="mt-4 pt-2">
-    <div class="circles">
-      <p>
-        404
-        <br>
-        <small>PAGE NOT FOUND</small>
-      </p>
-      <span class="circle big"></span>
-      <span class="circle med"></span>
-      <span class="circle small"></span>
-      <br>
-      <br>
-      <v-btn large to="/" class="mt-10 flash animated infinite">
-        <v-icon>mdi-arrow-left</v-icon>GO HOME
-      </v-btn>
+  <v-container fluid class="notfound-container d-flex align-center justify-center">
+    <cyber-background />
+    <div class="relative text-center">
+      <div class="error-code holo-text glitch-text font-weight-bold" data-text="404">404</div>
+      <div class="error-msg font-mono mb-2">// ERR_PAGE_NOT_FOUND</div>
+      <p class="error-sub mb-10">The signal was lost in the void. This route does not exist.</p>
+      <router-link to="/" class="cyber-btn">
+        <v-icon small color="#00e5ff" class="mr-2">mdi-arrow-left</v-icon>
+        RETURN HOME
+      </router-link>
     </div>
-  </v-layout>
+  </v-container>
 </template>
 
 <script>
+import CyberBackground from "@/components/cyberBackground.vue";
+
 export default {
+  components: {
+    CyberBackground,
+  },
 }
 </script>
 
 <style lang="scss" scoped>
-.circles:after {
-  content: "";
-  display: inline-block;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: -50px;
-  left: 0;
-  transform: skewY(-10deg);
-  -webkit-transform: skewY(-4deg);
-}
-.circles {
-  text-align: center;
+.notfound-container {
+  min-height: 100vh;
   position: relative;
+  overflow: hidden;
+  background-color: #050510;
 }
-.circles p {
-  font-size: 200px;
-  color: #1E90FF;
+
+.relative {
   position: relative;
-  z-index: 9;
-  line-height: 100%;
-}
-.circles p small {
-  font-size: 40px;
-  line-height: 100%;
-  vertical-align: top;
-}
-.circles .circle.small {
-  width: 400px;
-  height: 400px;
-  background-image: url('/static/img/common/images.png');
-  position: absolute;
-  z-index: 1;
-  top: 80px;
-  left: 50%;
-  animation: 7s smallmove infinite cubic-bezier(1, 0.22, 0.71, 0.98);
-  -webkit-animation: 7s smallmove infinite cubic-bezier(1, 0.22, 0.71, 0.98);
-  animation-delay: 1.2s;
-  -webkit-animation-delay: 1.2s;
-}
-.circles .circle.med {
-  width: 400px;
-  height: 400px;
-  background-image: url('/static/img/common/images-2.png');
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 10%;
-  animation: 7s medmove infinite cubic-bezier(0.32, 0.04, 0.15, 0.75);
-  -webkit-animation: 7s medmove infinite cubic-bezier(0.32, 0.04, 0.15, 0.75);
-  animation-delay: 0.4s;
-  -webkit-animation-delay: 0.4s;
-}
-.circles .circle.big {
-  width: 400px;
-  height: 400px;
-  background-image: url('/static/img/common/images-3.png');
-  position: absolute;
-  z-index: 1;
-  top: 200px;
-  right: 0;
-  animation: 8s bigmove infinite;
-  -webkit-animation: 8s bigmove infinite;
-  animation-delay: 3s;
-  -webkit-animation-delay: 1s;
-}
-.circles .animated {
-  color: #1E90FF;
-  -webkit-animation-duration: 1.5s;
-  animation-duration: 1.5s;
-  -webkit-animation-fill-mode: both;
-  animation-fill-mode: both
+  z-index: 2;
 }
 
-.circles .animated.infinite {
-  -webkit-animation-iteration-count: infinite;
-  animation-iteration-count: infinite
+.error-code {
+  font-size: clamp(120px, 24vw, 220px);
+  line-height: 1;
+  font-family: 'Space Grotesk', sans-serif;
 }
 
-.circles .flash {
-  -webkit-animation-name: flash;
-  animation-name: flash
-}
+.glitch-text {
+  position: relative;
 
-@-webkit-keyframes flash {
-
-  0%,
-  100%,
-  50% {
-    opacity: 1;
+  &::before, &::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: none;
+    -webkit-text-fill-color: transparent;
+    opacity: 0.8;
   }
 
-  25%,
-  75% {
-    opacity: 0.4
+  &::before {
+    left: 3px;
+    text-shadow: -3px 0 #ff2bd6;
+    clip: rect(44px, 9999px, 90px, 0);
+    animation: glitch-anim 4s infinite linear alternate-reverse;
+  }
+
+  &::after {
+    left: -3px;
+    text-shadow: 3px 0 #00e5ff;
+    clip: rect(80px, 9999px, 140px, 0);
+    animation: glitch-anim 3s infinite linear alternate;
   }
 }
 
-@keyframes flash {
+@keyframes glitch-anim {
+  0% { clip: rect(30px, 9999px, 60px, 0); }
+  25% { clip: rect(120px, 9999px, 180px, 0); }
+  50% { clip: rect(60px, 9999px, 100px, 0); }
+  75% { clip: rect(160px, 9999px, 200px, 0); }
+  100% { clip: rect(20px, 9999px, 50px, 0); }
+}
 
-  0%,
-  100%,
-  50% {
-    opacity: 1;
-  }
-  25%,
-  75% {
-    opacity: 0.4;
-  }
+.error-msg {
+  color: #ff2bd6;
+  letter-spacing: 3px;
+  font-size: 0.9rem;
 }
-@-webkit-keyframes smallmove {
-  0% {
-    top: 10px;
-    left: 45%;
-    opacity: 0.3;
-  }
-  25% {
-    top: 300px;
-    left: 40%;
-    opacity: 0.3;
-  }
-  50% {
-    top: 240px;
-    left: 55%;
-    opacity: 0.3;
-  }
-  75% {
-    top: 100px;
-    left: 40%;
-    opacity: 0.3;
-  }
-  100% {
-    top: 10px;
-    left: 45%;
-    opacity: 0,35;
-  }
+
+.error-sub {
+  color: #9aa6c8;
 }
-@keyframes smallmove {
-  0% {
-    top: 10px;
-    left: 45%;
-    opacity: 0.3;
-  }
-  25% {
-    top: 300px;
-    left: 40%;
-    opacity: 0.3;
-  }
-  50% {
-    top: 240px;
-    left: 55%;
-    opacity: 0.3;
-  }
-  75% {
-    top: 100px;
-    left: 40%;
-    opacity: 0.3;
-  }
-  100% {
-    top: 10px;
-    left: 45%;
-    opacity: 0.3;
-  }
-}
-@-webkit-keyframes medmove {
-  0% {
-    top: 0px;
-    left: 20%;
-    opacity: 0.3;
-  }
-  25% {
-    top: 300px;
-    left: 80%;
-    opacity: 0.3;
-  }
-  50% {
-    top: 240px;
-    left: 55%;
-    opacity: 0.3;
-  }
-  75% {
-    top: 100px;
-    left: 40%;
-    opacity: 0.3;
-  }
-  100% {
-    top: 0px;
-    left: 20%;
-    opacity: 0.3;
-  }
-}
-@keyframes medmove {
-  0% {
-    top: 0px;
-    left: 20%;
-    opacity: 0.3  
-  }
-  25% {
-    top: 300px;
-    left: 80%;
-    opacity: 0.3;
-  }
-  50% {
-    top: 240px;
-    left: 55%;
-    opacity: 0.3;
-  }
-  75% {
-    top: 100px;
-    left: 40%;
-    opacity: 0.3;
-  }
-  100% {
-    top: 0px;
-    left: 20%;
-    opacity: 0.3;
-  }
-}
-@-webkit-keyframes bigmove {
-  0% {
-    top: 0px;
-    right: 4%;
-    opacity: 0.3;
-  }
-  25% {
-    top: 100px;
-    right: 40%;
-    opacity: 0.3;
-  }
-  50% {
-    top: 240px;
-    right: 45%;
-    opacity: 0.3;
-  }
-  75% {
-    top: 100px;
-    right: 35%;
-    opacity: 0.3;
-  }
-  100% {
-    top: 0px;
-    right: 4%;
-    opacity: 0.3;
-  }
-}
-@keyframes bigmove {
-  0% {
-    top: 0px;
-    right: 4%;
-    opacity: 0.3;
-  }
-  25% {
-    top: 100px;
-    right: 40%;
-    opacity: 0.3;
-  }
-  50% {
-    top: 240px;
-    right: 45%;
-    opacity: 0.3;
-  }
-  75% {
-    top: 100px;
-    right: 35%;
-    opacity: 0.3;
-  }
-  100% {
-    top: 0px;
-    right: 4%;
-    opacity: 0.3;
+
+.cyber-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 32px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-decoration: none;
+  color: #00e5ff !important;
+  background: rgba(0, 229, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.5);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(0, 229, 255, 0.12);
+    box-shadow: inset 0 0 0 1px #00e5ff, 0 0 25px rgba(0, 229, 255, 0.25);
+    transform: translateY(-3px);
   }
 }
 </style>

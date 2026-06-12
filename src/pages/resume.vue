@@ -1,30 +1,25 @@
 <template>
   <v-container fluid class="resume-container py-16">
     <!-- Animated Background -->
-    <div class="background-animation">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
-      <div class="grid-overlay"></div>
-    </div>
+    <cyber-background />
 
     <v-container class="relative">
       <v-row justify="center" class="mb-12">
-        <v-col cols="12" class="text-center">
-          <h1 class="text-h3 font-weight-bold mb-4 white--text gradient-text">
+        <v-col cols="12" class="text-center" v-reveal>
+          <div class="section-tag font-mono mb-3">// TRAINING LOG · CAREER DATA</div>
+          <h1 class="text-h3 font-weight-bold mb-6 holo-text">
             Resume
           </h1>
           <div class="d-flex justify-center">
-            <v-btn
+            <a
               href="/static/img/resume/AaronWu_Resume.PDF"
               download="aaronwu_resume"
               target="_blank"
-              class="download-btn"
-              x-large
+              class="cyber-btn"
             >
-              <span class="mr-2">Download PDF</span>
-              <v-icon small>mdi-download</v-icon>
-            </v-btn>
+              DOWNLOAD PDF
+              <v-icon small color="#00e5ff" class="ml-2">mdi-download</v-icon>
+            </a>
           </div>
         </v-col>
       </v-row>
@@ -32,23 +27,23 @@
       <v-row>
         <!-- Education Column -->
         <v-col cols="12" md="6" class="mb-8 mb-md-0">
-          <v-card class="glass-card pa-6 h-100" elevation="0">
+          <v-card v-reveal="{ direction: 'left' }" class="glass-card hud-corners pa-6 h-100" elevation="0">
             <h2 class="text-h4 font-weight-bold mb-8 white--text d-flex align-center">
-              <v-icon color="#64ffda" class="mr-4" size="36">mdi-school</v-icon>
+              <v-icon color="#00e5ff" class="mr-4 glow-cyan" size="36">mdi-school</v-icon>
               Education
             </h2>
-            
+
             <div class="timeline-wrapper">
-              <div 
-                v-for="(edu, i) in educations" 
-                :key="i" 
+              <div
+                v-for="(edu, i) in educations"
+                :key="i"
                 class="timeline-item mb-8"
               >
                 <div class="timeline-dot"></div>
                 <div class="timeline-content pl-8">
-                  <div class="year-badge mb-2">{{ edu.year }}</div>
+                  <div class="year-badge font-mono mb-2">{{ edu.year }}</div>
                   <h3 class="text-h6 font-weight-bold white--text mb-1">{{ edu.title }}</h3>
-                  <div class="grey--text text--lighten-2" v-html="edu.description"></div>
+                  <div class="body-text" v-html="edu.description"></div>
                 </div>
               </div>
             </div>
@@ -57,23 +52,23 @@
 
         <!-- Experience Column -->
         <v-col cols="12" md="6">
-          <v-card class="glass-card pa-6 h-100" elevation="0">
+          <v-card v-reveal="{ direction: 'right', delay: 120 }" class="glass-card hud-corners pa-6 h-100" elevation="0">
             <h2 class="text-h4 font-weight-bold mb-8 white--text d-flex align-center">
-              <v-icon color="#bd34fe" class="mr-4" size="36">mdi-briefcase</v-icon>
+              <v-icon color="#b16cff" class="mr-4 glow-violet" size="36">mdi-briefcase</v-icon>
               Experience
             </h2>
-            
+
             <div class="timeline-wrapper">
-              <div 
-                v-for="(exp, i) in experience" 
-                :key="i" 
+              <div
+                v-for="(exp, i) in experience"
+                :key="i"
                 class="timeline-item mb-8"
               >
                 <div class="timeline-dot secondary"></div>
                 <div class="timeline-content pl-8">
-                  <div class="year-badge secondary mb-2">{{ exp.year }}</div>
+                  <div class="year-badge secondary font-mono mb-2">{{ exp.year }}</div>
                   <h3 class="text-h6 font-weight-bold white--text mb-1">{{ exp.title }}</h3>
-                  <div class="grey--text text--lighten-2">{{ exp.description }}</div>
+                  <div class="body-text">{{ exp.description }}</div>
                 </div>
               </div>
             </div>
@@ -84,13 +79,13 @@
       <!-- Skills Section -->
       <v-row class="mt-12">
         <v-col cols="12">
-          <v-card class="glass-card pa-8" elevation="0">
+          <v-card v-reveal class="glass-card hud-corners pa-8" elevation="0">
             <h2 class="text-h4 font-weight-bold mb-8 white--text text-center">Technical Skills</h2>
-            
+
             <v-row>
               <v-col cols="12" md="6">
                 <h3 class="text-h6 font-weight-bold mb-6 white--text d-flex align-center">
-                  <v-icon color="#64ffda" class="mr-2">mdi-code-tags</v-icon>
+                  <v-icon color="#00e5ff" class="mr-2">mdi-code-tags</v-icon>
                   Front-end
                 </h3>
                 <div class="skills-grid">
@@ -102,11 +97,11 @@
                   </div>
                 </div>
               </v-col>
-              
+
               <v-col cols="12" md="6">
                 <h3 class="text-h6 font-weight-bold mb-6 white--text d-flex align-center">
-                  <v-icon color="#bd34fe" class="mr-2">mdi-server</v-icon>
-                  Back-end & Others
+                  <v-icon color="#b16cff" class="mr-2">mdi-server</v-icon>
+                  Back-end &amp; Others
                 </h3>
                 <div class="skills-grid">
                   <div v-for="(skill, i) in backendSkills" :key="i" class="skill-item">
@@ -126,8 +121,13 @@
 </template>
 
 <script>
+import CyberBackground from "@/components/cyberBackground.vue";
+
 export default {
   name: "Resume",
+  components: {
+    CyberBackground,
+  },
   data() {
     return {
       educations: [
@@ -175,73 +175,7 @@ export default {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
-  background-color: #0a192f;
-}
-
-/* Animated Background - Shared */
-.background-animation {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  overflow: hidden;
-  
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.4;
-    animation: float 20s infinite ease-in-out;
-  }
-  
-  .orb-1 {
-    width: 400px;
-    height: 400px;
-    background: #64ffda;
-    top: -100px;
-    left: -100px;
-    animation-delay: 0s;
-  }
-  
-  .orb-2 {
-    width: 300px;
-    height: 300px;
-    background: #bd34fe;
-    bottom: 10%;
-    right: -50px;
-    animation-delay: -5s;
-  }
-  
-  .orb-3 {
-    width: 200px;
-    height: 200px;
-    background: #00b4d8;
-    top: 40%;
-    left: 40%;
-    animation-delay: -10s;
-  }
-  
-  .grid-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
-    z-index: 1;
-  }
-}
-
-@keyframes float {
-  0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(50px, 50px); }
-  50% { transform: translate(0, 100px); }
-  75% { transform: translate(-50px, 50px); }
+  background-color: #050510;
 }
 
 .relative {
@@ -249,37 +183,49 @@ export default {
   z-index: 2;
 }
 
-.gradient-text {
-  background: linear-gradient(to right, #fff, #94a3b8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.section-tag {
+  color: #5b6585;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+}
+
+.body-text {
+  color: #9aa6c8;
+}
+
+.glow-cyan {
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.6));
+}
+
+.glow-violet {
+  filter: drop-shadow(0 0 10px rgba(177, 108, 255, 0.6));
 }
 
 .glass-card {
-  background: rgba(17, 34, 64, 0.75) !important;
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(100, 255, 218, 0.1);
-  border-radius: 16px;
+  background: rgba(13, 18, 38, 0.6) !important;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(140, 160, 220, 0.14);
+  border-radius: 4px;
   transition: all 0.3s ease;
-  
+
   &:hover {
-    border-color: rgba(100, 255, 218, 0.3);
-    background: rgba(17, 34, 64, 0.9) !important;
+    border-color: rgba(0, 229, 255, 0.35);
+    background: rgba(13, 18, 38, 0.85) !important;
+    box-shadow: 0 0 40px -20px rgba(0, 229, 255, 0.35);
   }
 }
 
 /* Timeline Styles */
 .timeline-wrapper {
   position: relative;
-  border-left: 2px solid rgba(255, 255, 255, 0.1);
+  border-left: 1.5px solid rgba(140, 160, 220, 0.18);
   margin-left: 10px;
   padding-top: 10px;
 }
 
 .timeline-item {
   position: relative;
-  
+
   .timeline-dot {
     position: absolute;
     left: -7px;
@@ -287,30 +233,36 @@ export default {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #64ffda;
-    box-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
-    
+    background: #00e5ff;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.8);
+    animation: dot-pulse 2.5s ease-in-out infinite;
+
     &.secondary {
-      background: #bd34fe;
-      box-shadow: 0 0 10px rgba(189, 52, 254, 0.5);
+      background: #b16cff;
+      box-shadow: 0 0 12px rgba(177, 108, 255, 0.8);
     }
   }
+}
+
+@keyframes dot-pulse {
+  50% { box-shadow: 0 0 4px rgba(0, 229, 255, 0.4); }
 }
 
 .year-badge {
   display: inline-block;
   padding: 4px 12px;
-  border-radius: 20px;
-  background: rgba(100, 255, 218, 0.1);
-  color: #64ffda;
-  font-size: 0.85rem;
+  border-radius: 2px;
+  background: rgba(0, 229, 255, 0.08);
+  color: #00e5ff;
+  font-size: 0.8rem;
   font-weight: 600;
-  border: 1px solid rgba(100, 255, 218, 0.3);
-  
+  letter-spacing: 1.5px;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+
   &.secondary {
-    background-color: transparent !important;
-    color: #bd34fe;
-    border-color: rgba(189, 52, 254, 0.3);
+    background: rgba(177, 108, 255, 0.08) !important;
+    color: #b16cff;
+    border-color: rgba(177, 108, 255, 0.35);
   }
 }
 
@@ -322,42 +274,70 @@ export default {
 
 .skill-item {
   .skill-name {
-    color: #fff;
+    color: #eaf2ff;
     margin-bottom: 8px;
     font-size: 0.95rem;
   }
-  
+
   .skill-bar {
-    height: 6px;
-    background: rgba(255, 255, 255, 0.1);
+    height: 5px;
+    background: rgba(140, 160, 220, 0.12);
     border-radius: 3px;
     overflow: hidden;
-    
+
     .skill-progress {
       height: 100%;
-      background: #64ffda;
+      background: linear-gradient(90deg, #00e5ff, #4dd8ff);
       border-radius: 3px;
-      box-shadow: 0 0 10px rgba(100, 255, 218, 0.3);
-      
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
+      position: relative;
+      overflow: hidden;
+
+      /* shimmer sweep */
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -40%;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+        animation: bar-shimmer 2.4s ease-in-out infinite;
+      }
+
       &.secondary {
-        background: #bd34fe;
-        box-shadow: 0 0 10px rgba(189, 52, 254, 0.3);
+        background: linear-gradient(90deg, #b16cff, #ff2bd6);
+        box-shadow: 0 0 12px rgba(177, 108, 255, 0.5);
       }
     }
   }
 }
 
-/* Download Button */
-.download-btn {
-  background: transparent !important;
-  border: 1px solid #64ffda;
-  color: #64ffda !important;
+@keyframes bar-shimmer {
+  0% { left: -40%; }
+  60%, 100% { left: 110%; }
+}
+
+/* Download Button — cyber clipped */
+.cyber-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 32px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-decoration: none;
+  color: #00e5ff !important;
+  background: rgba(0, 229, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.5);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
   transition: all 0.3s ease;
-  
+
   &:hover {
-    background: rgba(100, 255, 218, 0.1) !important;
-    box-shadow: 0 0 20px rgba(100, 255, 218, 0.2);
-    transform: translateY(-2px);
+    background: rgba(0, 229, 255, 0.12);
+    box-shadow: inset 0 0 0 1px #00e5ff, 0 0 25px rgba(0, 229, 255, 0.25);
+    transform: translateY(-3px);
   }
 }
 </style>

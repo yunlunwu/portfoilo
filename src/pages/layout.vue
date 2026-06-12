@@ -67,16 +67,18 @@ export default {
 /* Page Transitions */
 .fade-transform-enter-active,
 .fade-transform-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease;
 }
 
 .fade-transform-enter {
   opacity: 0;
-  transform: translateX(-20px);
+  transform: translateY(16px) scale(0.99);
+  filter: blur(6px);
 }
 
 .fade-transform-leave-to {
   opacity: 0;
-  transform: translateX(20px);
+  transform: translateY(-16px) scale(0.99);
+  filter: blur(6px);
 }
 </style>

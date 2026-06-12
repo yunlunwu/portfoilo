@@ -10,15 +10,15 @@ export default new Vuetify({
     dark: true,
     themes: {
       dark: {
-        primary: '#64ffda', // Neon Teal
-        secondary: '#bd34fe', // Neon Purple
-        accent: '#F472B6', // Pink 400
-        error: '#EF4444',
-        info: '#2196F3',
-        success: '#4CAF50',
-        warning: '#FB8C00',
-        background: '#0a192f', // Dark Navy
-        surface: '#112240', // Light Navy
+        primary: '#00E5FF', // Electric Cyan
+        secondary: '#B16CFF', // Electric Violet
+        accent: '#FF2BD6', // Neon Magenta
+        error: '#FF4D6D',
+        info: '#38BDF8',
+        success: '#34D399',
+        warning: '#FBBF24',
+        background: '#050510', // Void Black
+        surface: '#0B0F1F', // Deep Space
       },
     },
   },
