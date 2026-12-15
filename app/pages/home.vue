@@ -594,6 +594,9 @@ export default {
 }
 
 .social-btn {
+  /* Vuetify 2 x-large icon buttons were 52px; Vuetify 3's are 64px */
+  width: 52px !important;
+  height: 52px !important;
   color: #5b6585 !important;
   transition: all 0.3s ease;
 
