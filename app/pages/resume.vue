@@ -18,7 +18,7 @@
               class="cyber-btn"
             >
               DOWNLOAD PDF
-              <v-icon small color="#00e5ff" class="ml-2">mdi-download</v-icon>
+              <v-icon size="small" color="#00e5ff" class="ml-2">mdi-download</v-icon>
             </a>
           </div>
         </v-col>
@@ -28,7 +28,7 @@
         <!-- Education Column -->
         <v-col cols="12" md="6" class="mb-8 mb-md-0">
           <v-card v-reveal="{ direction: 'left' }" class="glass-card hud-corners pa-6 h-100" elevation="0">
-            <h2 class="text-h4 font-weight-bold mb-8 white--text d-flex align-center">
+            <h2 class="text-h4 font-weight-bold mb-8 text-white d-flex align-center">
               <v-icon color="#00e5ff" class="mr-4 glow-cyan" size="36">mdi-school</v-icon>
               Education
             </h2>
@@ -42,7 +42,7 @@
                 <div class="timeline-dot"></div>
                 <div class="timeline-content pl-8">
                   <div class="year-badge font-mono mb-2">{{ edu.year }}</div>
-                  <h3 class="text-h6 font-weight-bold white--text mb-1">{{ edu.title }}</h3>
+                  <h3 class="text-h6 font-weight-bold text-white mb-1">{{ edu.title }}</h3>
                   <div class="body-text" v-html="edu.description"></div>
                 </div>
               </div>
@@ -53,7 +53,7 @@
         <!-- Experience Column -->
         <v-col cols="12" md="6">
           <v-card v-reveal="{ direction: 'right', delay: 120 }" class="glass-card hud-corners pa-6 h-100" elevation="0">
-            <h2 class="text-h4 font-weight-bold mb-8 white--text d-flex align-center">
+            <h2 class="text-h4 font-weight-bold mb-8 text-white d-flex align-center">
               <v-icon color="#b16cff" class="mr-4 glow-violet" size="36">mdi-briefcase</v-icon>
               Experience
             </h2>
@@ -67,7 +67,7 @@
                 <div class="timeline-dot secondary"></div>
                 <div class="timeline-content pl-8">
                   <div class="year-badge secondary font-mono mb-2">{{ exp.year }}</div>
-                  <h3 class="text-h6 font-weight-bold white--text mb-1">{{ exp.title }}</h3>
+                  <h3 class="text-h6 font-weight-bold text-white mb-1">{{ exp.title }}</h3>
                   <div class="body-text">{{ exp.description }}</div>
                 </div>
               </div>
@@ -80,11 +80,11 @@
       <v-row class="mt-12">
         <v-col cols="12">
           <v-card v-reveal class="glass-card hud-corners pa-8" elevation="0">
-            <h2 class="text-h4 font-weight-bold mb-8 white--text text-center">Technical Skills</h2>
+            <h2 class="text-h4 font-weight-bold mb-8 text-white text-center">Technical Skills</h2>
 
             <v-row>
               <v-col cols="12" md="6">
-                <h3 class="text-h6 font-weight-bold mb-6 white--text d-flex align-center">
+                <h3 class="text-h6 font-weight-bold mb-6 text-white d-flex align-center">
                   <v-icon color="#00e5ff" class="mr-2">mdi-code-tags</v-icon>
                   Front-end
                 </h3>
@@ -99,7 +99,7 @@
               </v-col>
 
               <v-col cols="12" md="6">
-                <h3 class="text-h6 font-weight-bold mb-6 white--text d-flex align-center">
+                <h3 class="text-h6 font-weight-bold mb-6 text-white d-flex align-center">
                   <v-icon color="#b16cff" class="mr-2">mdi-server</v-icon>
                   Back-end &amp; Others
                 </h3>
@@ -121,13 +121,9 @@
 </template>
 
 <script>
-import CyberBackground from "@/components/cyberBackground.vue";
 
 export default {
   name: "Resume",
-  components: {
-    CyberBackground,
-  },
   data() {
     return {
       educations: [

@@ -1,49 +1,11 @@
 <template>
   <v-app id="app">
-    <router-view></router-view>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </v-app>
 </template>
 
-<script>
-
-export default {
-  name: 'App',
-  data() {
-    return {
-      show: false
-    }
-  },
-  mounted () {
-    window.addEventListener('scroll', () => {
-      let scrollt = document.documentElement.scrollTop + document.body.scrollTop
-      if (scrollt > 200) {
-        this.show = true
-      }
-      if (scrollt === 0) {
-        this.show = false
-      }
-    })
-  },
-  metaInfo: {
-    title: "Home",
-    titleTemplate: "AaronWu space",
-    meta: [
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "description", content: "Aaronwu's Portfolio" },
-      { charset: "utf-8" },
-      { property: "og:title", content: "AaronWu space" },
-      { property: "og:site_name", content: "AaronWu space" },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://yunlunwu.portfolio" },
-      {
-        property: "og:image",
-        content: ""
-      },
-      { property: "og:description", content: "yunlunwu's portfolio" }
-    ]
-  },
-}
-</script>
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 
@@ -95,6 +57,30 @@ h1, h2, h3, h4,
 .text-h1, .text-h2, .text-h3, .text-h4, .text-h5 {
   font-family: var(--font-display) !important;
   letter-spacing: -0.02em !important;
+}
+
+/* Vuetify 2 set Roboto and its own letter-spacing on its typography classes
+   through `.v-application .text-*` rules, which outranked the rule above.
+   Vuetify 3 no longer does, so these lines keep the site looking exactly as it
+   did before the upgrade. Delete this block to let the display/body fonts above
+   apply to those classes too. */
+.v-application {
+  .text-h1, .text-h2, .text-h3, .text-h4, .text-h5, .text-h6,
+  .text-subtitle-1, .text-subtitle-2, .text-body-1, .text-body-2,
+  .text-caption, .text-overline,
+  .text-md-h1, .text-md-h6 {
+    font-family: 'Roboto', sans-serif !important;
+  }
+  .text-h1 { letter-spacing: -0.015625em !important; }
+  .text-h2 { letter-spacing: -0.0083333333em !important; }
+  .text-h3 { letter-spacing: normal !important; }
+  .text-h4 { letter-spacing: 0.0073529412em !important; }
+  .text-h5 { letter-spacing: normal !important; }
+  .text-h6 { letter-spacing: 0.0125em !important; }
+  @media (min-width: 960px) {
+    .text-md-h1 { letter-spacing: -0.015625em !important; }
+    .text-md-h6 { letter-spacing: 0.0125em !important; }
+  }
 }
 
 /* Neon text selection */

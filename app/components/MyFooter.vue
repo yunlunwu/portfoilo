@@ -8,9 +8,9 @@
         <span class="mx-3 divider">//</span>
         <span>
           BUILT WITH
-          <v-icon x-small color="#00e5ff" class="mx-1">mdi-vuejs</v-icon>
+          <v-icon size="x-small" color="#00e5ff" class="mx-1">mdi-vuejs</v-icon>
           &amp;
-          <v-icon x-small color="#ff2bd6" class="mx-1">mdi-heart</v-icon>
+          <v-icon size="x-small" color="#ff2bd6" class="mx-1">mdi-heart</v-icon>
         </span>
       </div>
       <div class="copyright">

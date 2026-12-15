@@ -39,7 +39,7 @@ export default {
       this.loop()
     }
   },
-  beforeDestroy() {
+  beforeUnmount() {
     cancelAnimationFrame(this.raf)
     window.removeEventListener('resize', this.resize)
     window.removeEventListener('mousemove', this.onMouse)

@@ -1,88 +1,34 @@
 {
   "name": "aaronwu-portfolio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "serve": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service serve",
-    "build": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build",
-    "lint": "NODE_OPTIONS=--openssl-legacy-provider vue-cli-service lint"
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
   },
   "engines": {
-    "node": "v22.22.2"
+    "node": "24.24.0"
   },
   "dependencies": {
-    "@emailjs/browser": "^3.4.0",
-    "@vue/composition-api": "^1.4.6",
-    "@vuelidate/core": "^2.0.0-alpha.34",
-    "@vuelidate/validators": "^2.0.0-alpha.26",
-    "babel-polyfill": "^6.26.0",
-    "core-js": "^3.6.5",
-    "css-loader": "^5.2.7",
-    "js-cookie": "^3.0.1",
-    "vue": "^2.6.11",
-    "vue-analytics": "^5.22.1",
-    "vue-compare-image": "^0.2.0",
-    "vue-i18n": "^8.27.0",
-    "vue-meta": "^2.4.0",
-    "vue-router": "^3.5.3",
-    "vue-typer": "^1.2.0",
-    "vuelidate": "^0.7.7",
-    "vuetify": "^2.6.3",
-    "vuex": "^3.6.2"
+    "@emailjs/browser": "^4.4.1",
+    "@mdi/font": "^7.4.47",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0",
+    "vuetify": "^3.13.8"
   },
   "devDependencies": {
-    "@mdi/font": "^6.5.95",
-    "@types/vuelidate": "^0.7.15",
-    "@vue/cli-plugin-babel": "~4.5.0",
-    "@vue/cli-service": "~4.5.0",
-    "babel-eslint": "^10.1.0",
-    "eslint": "^6.7.2",
-    "eslint-plugin-vue": "^6.2.2",
-    "sass": "~1.32.0",
-    "sass-loader": "10.1.1",
-    "vue-cli-plugin-vuetify": "~2.4.5",
-    "vue-template-compiler": "^2.6.11",
-    "vuetify-loader": "^1.7.0"
-  },
-  "eslintConfig": {
-    "root": true,
-    "env": {
-      "node": true
-    },
-    "extends": [
-      "plugin:vue/essential",
-      "eslint:recommended"
-    ],
-    "parserOptions": {
-      "parser": "babel-eslint"
-    },
-    "rules": {}
-  },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead"
-  ],
-  "resolutions": {
-    "follow-redirects": "1.15.6",
-    "express": "4.21.2",
-    "terser": "4.8.1",
-    "url-parse": "1.5.10",
-    "ip": "1.1.9",
-    "nth-check": "2.1.1",
-    "async": "2.6.4",
-    "eventsource": "1.1.1",
-    "ansi-regex": "5.0.1"
+    "sass-embedded": "^1.89.0",
+    "vite-plugin-vuetify": "^2.1.3"
   },
   "overrides": {
-    "follow-redirects": "1.15.6",
-    "express": "4.21.2",
-    "terser": "4.8.1",
-    "url-parse": "1.5.10",
-    "ip": "1.1.9",
-    "nth-check": "2.1.1",
-    "async": "2.6.4",
-    "eventsource": "1.1.1",
-    "ansi-regex": "5.0.1"
+    "tar": "^8.1.8",
+    "readdir-glob": {
+      "minimatch": "^11.0.13"
+    }
   }
 }
