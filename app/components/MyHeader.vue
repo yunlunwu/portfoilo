@@ -218,13 +218,20 @@ export default {
   }
 
   /* sweep underline */
+  /* Vuetify 3 uses .v-btn::after for its focus ring (opacity 0, full-size
+     border), so reset those properties before drawing the underline. */
   &::after {
     content: '';
     position: absolute;
+    top: auto;
     left: 12px;
     right: 12px;
     bottom: 4px;
+    width: auto;
     height: 1.5px;
+    border: 0;
+    border-radius: 0;
+    opacity: 1 !important;
     background: linear-gradient(90deg, #00e5ff, #b16cff);
     transform: scaleX(0);
     transform-origin: left;
