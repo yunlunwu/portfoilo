@@ -19,4 +19,4 @@ npm run preview
 ```
 
 ### node version
-v22.22.2 (see `.nvmrc`)
+Node 24 LTS, 24.15.0 or newer (see `.nvmrc`). Nuxt 4.7 needs ^22.22.3, ^24.15.0 or >=26.
