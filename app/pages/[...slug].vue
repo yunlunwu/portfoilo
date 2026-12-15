@@ -5,22 +5,19 @@
       <div class="error-code holo-text glitch-text font-weight-bold" data-text="404">404</div>
       <div class="error-msg font-mono mb-2">// ERR_PAGE_NOT_FOUND</div>
       <p class="error-sub mb-10">The signal was lost in the void. This route does not exist.</p>
-      <router-link to="/" class="cyber-btn">
-        <v-icon small color="#00e5ff" class="mr-2">mdi-arrow-left</v-icon>
+      <NuxtLink to="/" class="cyber-btn">
+        <v-icon size="small" color="#00e5ff" class="mr-2">mdi-arrow-left</v-icon>
         RETURN HOME
-      </router-link>
+      </NuxtLink>
     </div>
   </v-container>
 </template>
 
-<script>
-import CyberBackground from "@/components/cyberBackground.vue";
+<script setup>
+definePageMeta({ layout: false })
 
-export default {
-  components: {
-    CyberBackground,
-  },
-}
+const event = useRequestEvent()
+if (event) setResponseStatus(event, 404)
 </script>
 
 <style lang="scss" scoped>

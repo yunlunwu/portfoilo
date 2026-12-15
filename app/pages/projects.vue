@@ -34,7 +34,8 @@
             <v-img
               :src="project.image"
               height="200"
-              class="white--text align-end project-image"
+              cover
+              class="text-white align-end project-image"
               gradient="to bottom, rgba(5,5,16,.15), rgba(5,5,16,.9)"
             >
               <v-card-title class="text-h5 font-weight-bold project-title">
@@ -48,8 +49,8 @@
                 <v-chip
                   v-for="tech in project.technologies"
                   :key="tech"
-                  x-small
-                  outlined
+                  size="x-small"
+                  variant="outlined"
                   class="mr-1 mb-1 tech-chip font-mono"
                 >
                   {{ tech }}
@@ -65,10 +66,10 @@
                 v-if="project.demoLink"
                 :href="project.demoLink"
                 target="_blank"
-                text
+                variant="text"
                 class="action-btn font-mono"
               >
-                <v-icon left small>mdi-open-in-new</v-icon> LIVE DEMO
+                <v-icon start size="small">mdi-open-in-new</v-icon> LIVE DEMO
               </v-btn>
               <v-spacer></v-spacer>
               <v-btn
@@ -76,6 +77,7 @@
                 :href="project.repoLink"
                 target="_blank"
                 icon
+                variant="text"
                 class="action-btn-icon"
               >
                 <v-icon>mdi-github</v-icon>
@@ -89,13 +91,9 @@
 </template>
 
 <script>
-import CyberBackground from "@/components/cyberBackground.vue";
 
 export default {
   name: "Projects",
-  components: {
-    CyberBackground,
-  },
   data() {
     return {
       projects: [
@@ -209,6 +207,7 @@ export default {
 
 .project-title {
   font-family: 'Space Grotesk', sans-serif;
+  white-space: normal; /* Vuetify 3 card titles default to one line with ellipsis */
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
 }
 

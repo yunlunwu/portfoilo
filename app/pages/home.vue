@@ -31,19 +31,15 @@
                 </div>
                 <div class="chat-line ai-line text-h6 font-weight-light">
                   <span class="ai-tag">✦ aaron.ai</span>
-                  <vue-typer
+                  <TextTyper
                     :text="['Senior Frontend Developer', 'AI-Powered Web Experiences', 'Vue.js & React Expert', 'Creative Problem Solver']"
                     :repeat="Infinity"
-                    :shuffle="false"
-                    initial-action="typing"
                     :pre-type-delay="70"
                     :type-delay="70"
                     :pre-erase-delay="2000"
                     :erase-delay="50"
-                    erase-style="backspace"
-                    :erase-on-complete="false"
                     caret-animation="blink"
-                  ></vue-typer>
+                  />
                 </div>
               </div>
             </div>
@@ -68,13 +64,13 @@
 
             <!-- CTA buttons -->
             <div class="d-flex justify-center justify-md-start flex-wrap mb-4 cta-row">
-              <router-link to="/projects" class="cyber-btn cyber-btn--solid mb-3">
+              <NuxtLink to="/projects" class="cyber-btn cyber-btn--solid mb-3">
                 VIEW PROJECTS
-                <v-icon small color="#050510" class="ml-2">mdi-arrow-right</v-icon>
-              </router-link>
-              <router-link to="/contact" class="cyber-btn cyber-btn--ghost mb-3">
+                <v-icon size="small" color="#050510" class="ml-2">mdi-arrow-right</v-icon>
+              </NuxtLink>
+              <NuxtLink to="/contact" class="cyber-btn cyber-btn--ghost mb-3">
                 CONTACT ME
-              </router-link>
+              </NuxtLink>
             </div>
 
             <div class="d-flex justify-center justify-md-start mt-4 social-row">
@@ -82,7 +78,8 @@
                 v-for="icon in icons"
                 :key="icon.icon"
                 icon
-                x-large
+                size="x-large"
+                variant="text"
                 :href="icon.href"
                 target="_blank"
                 class="social-btn"
@@ -98,7 +95,7 @@
               <div class="profile-core"></div>
               <div class="profile-ring"></div>
               <div class="profile-orbit"></div>
-              <v-avatar :size="avatarSize" class="profile-avatar">
+              <v-avatar size="160" class="profile-avatar">
                 <img src="/static/img/home/avatar.png?t=20220405" alt="Aaron Wu" />
               </v-avatar>
             </div>
@@ -121,7 +118,7 @@
           <v-col cols="12" md="10" lg="8">
             <v-card v-reveal class="glass-card hud-corners pa-8 pa-md-12" elevation="0">
               <div class="card-decoration"></div>
-              <h2 class="section-title text-h3 font-weight-bold mb-2 white--text">
+              <h2 class="section-title text-h3 font-weight-bold mb-2 text-white">
                 <span class="highlight font-mono">[01]</span> About Me
               </h2>
               <div class="section-subline font-mono mb-8">// system_prompt.md</div>
@@ -143,7 +140,7 @@
       <v-container>
         <v-row justify="center" class="mb-12">
           <v-col cols="12" class="text-center" v-reveal>
-            <h2 class="section-title text-h3 font-weight-bold white--text">
+            <h2 class="section-title text-h3 font-weight-bold text-white">
               <span class="highlight font-mono">[02]</span> Tech Stack
             </h2>
             <div class="section-subline font-mono mt-3">// capabilities.matrix</div>
@@ -163,7 +160,7 @@
                 <div class="skill-card text-center pa-6" v-reveal="{ delay: (index % 4) * 90, direction: 'zoom' }">
                   <span class="skill-index font-mono">0{{ index }}</span>
                   <v-icon size="48" :color="skill.color" class="mb-4 skill-icon">{{ skill.icon }}</v-icon>
-                  <div class="white--text font-weight-medium">{{ skill.name }}</div>
+                  <div class="text-white font-weight-medium">{{ skill.name }}</div>
                 </div>
               </v-col>
             </v-row>
@@ -175,15 +172,9 @@
 </template>
 
 <script>
-import { VueTyper } from "vue-typer";
-import CyberBackground from "@/components/cyberBackground.vue";
 
 export default {
   name: "Home",
-  components: {
-    "vue-typer": VueTyper,
-    CyberBackground,
-  },
   mounted() {
     this.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.addEventListener('scroll', this.onHeroScroll, { passive: true });
@@ -194,7 +185,7 @@ export default {
   deactivated() {
     window.removeEventListener('scroll', this.onHeroScroll);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('scroll', this.onHeroScroll);
   },
   methods: {
@@ -206,11 +197,6 @@ export default {
       const y = window.scrollY;
       el.style.transform = `translateY(${y * 0.28}px)`;
       el.style.opacity = Math.max(0, 1 - y / 650);
-    },
-  },
-  computed: {
-    avatarSize() {
-      return this.$vuetify.breakpoint.mdAndUp ? 220 : 160;
     },
   },
   data() {
@@ -285,6 +271,16 @@ export default {
     @media (min-width: 960px) {
       top: 16px;
       left: 16px;
+      /* was :size="$vuetify.breakpoint.mdAndUp ? 220 : 160"; CSS avoids a size jump after server render */
+      width: 220px !important;
+      height: 220px !important;
+    }
+
+    img {
+      border-radius: inherit;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
   }
 

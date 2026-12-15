@@ -3,7 +3,6 @@
     <v-app-bar
       color="transparent"
       height="80"
-      fixed
       flat
       class="cyber-appbar"
       :class="{ 'cyber-appbar--scrolled': scrolled }"
@@ -25,11 +24,10 @@
             <v-btn
               v-for="(item, i) in navItems"
               :key="item.to"
-              text
+              variant="text"
               :to="item.to"
               exact
               class="nav-btn mx-1"
-              active-class="nav-btn--active"
             >
               <span class="nav-num">0{{ i + 1 }}.</span>{{ item.label }}
             </v-btn>
@@ -37,7 +35,7 @@
 
           <!-- Mobile Menu Icon -->
           <v-col class="hidden-md-and-up text-right" cols="auto">
-            <v-app-bar-nav-icon @click="drawer = true" color="#00e5ff"></v-app-bar-nav-icon>
+            <v-app-bar-nav-icon color="#00e5ff" @click="drawer = true"></v-app-bar-nav-icon>
           </v-col>
         </v-row>
       </v-container>
@@ -48,33 +46,29 @@
     <!-- Mobile Navigation Drawer -->
     <v-navigation-drawer
       v-model="drawer"
-      app
       temporary
-      right
+      location="right"
       color="#0b0f1f"
-      dark
+      theme="dark"
       class="cyber-drawer"
     >
       <v-list nav class="pt-4">
-        <v-list-item class="mb-4">
+        <div class="d-flex align-center px-4 mb-4">
           <span class="font-mono drawer-label">// NAVIGATION</span>
           <v-spacer></v-spacer>
-          <v-btn icon @click="drawer = false">
+          <v-btn icon variant="text" @click="drawer = false">
             <v-icon color="#00e5ff">mdi-close</v-icon>
           </v-btn>
-        </v-list-item>
+        </div>
 
         <v-list-item
           v-for="(item, i) in navItems"
           :key="item.to"
           :to="item.to"
+          :prepend-icon="item.icon"
           exact
-          active-class="drawer-item--active"
           class="drawer-item"
         >
-          <v-list-item-icon>
-            <v-icon>{{ item.icon }}</v-icon>
-          </v-list-item-icon>
           <v-list-item-title class="text-subtitle-1 font-weight-medium">
             <span class="nav-num font-mono">0{{ i + 1 }}.</span>{{ item.label }}
           </v-list-item-title>
@@ -92,7 +86,7 @@ export default {
       progress: 0,
       scrolled: false,
       navItems: [
-        { to: '/', label: 'Home', icon: 'mdi-home' },
+        { to: '/home', label: 'Home', icon: 'mdi-home' },
         { to: '/projects', label: 'Projects', icon: 'mdi-folder-multiple-image' },
         { to: '/resume', label: 'Resume', icon: 'mdi-file-document' },
         { to: '/contact', label: 'Contact', icon: 'mdi-email' },
@@ -103,7 +97,7 @@ export default {
     window.addEventListener('scroll', this.onScroll, { passive: true });
     this.onScroll();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('scroll', this.onScroll);
   },
   methods: {
@@ -247,11 +241,11 @@ export default {
   }
 }
 
-.nav-btn--active {
+.nav-btn.v-btn--active {
   color: #eaf2ff !important;
   background: transparent !important;
 
-  &::before {
+  :deep(.v-btn__overlay) {
     opacity: 0 !important;
   }
   &::after {
@@ -278,7 +272,7 @@ export default {
   }
 }
 
-.drawer-item--active {
+.drawer-item.v-list-item--active {
   color: #00e5ff !important;
   background: rgba(0, 229, 255, 0.07);
   border-right: 2px solid #00e5ff;

@@ -27,7 +27,7 @@
                 </div>
                 <div>
                   <div class="text-subtitle-2 label-text font-mono">EMAIL</div>
-                  <div class="text-body-1 white--text font-weight-medium">davidwu92802@gmail.com</div>
+                  <div class="text-body-1 text-white font-weight-medium">davidwu92802@gmail.com</div>
                 </div>
               </div>
             </v-card>
@@ -39,7 +39,7 @@
                 </div>
                 <div>
                   <div class="text-subtitle-2 label-text font-mono">LINKEDIN</div>
-                  <div class="text-body-1 white--text font-weight-medium">Aaron Wu</div>
+                  <div class="text-body-1 text-white font-weight-medium">Aaron Wu</div>
                 </div>
               </div>
             </v-card>
@@ -50,7 +50,7 @@
         <!-- Contact Form -->
         <v-col cols="12" md="7" lg="6">
           <v-card v-reveal="{ direction: 'right', delay: 100 }" class="glass-card hud-corners pa-8" elevation="0">
-            <h2 class="text-h5 font-weight-bold mb-6 white--text">
+            <h2 class="text-h5 font-weight-bold mb-6 text-white">
               <span class="prompt-mark font-mono">❯</span> Send a Message
             </h2>
             <form ref="form" @submit.prevent="sendEmail">
@@ -94,7 +94,7 @@
                 <v-col cols="12">
                   <button type="submit" class="submit-btn font-mono">
                     TRANSMIT MESSAGE
-                    <v-icon right small color="#050510">mdi-send</v-icon>
+                    <v-icon end size="small" color="#050510">mdi-send</v-icon>
                   </button>
                 </v-col>
               </v-row>
@@ -108,13 +108,9 @@
 
 <script>
 import emailjs from '@emailjs/browser';
-import CyberBackground from "@/components/cyberBackground.vue";
 
 export default {
   name: 'Contact',
-  components: {
-    CyberBackground,
-  },
   data() {
     return {
       user_name: '',

@@ -1,27 +1,22 @@
 # AaronWu's Portfolio
 
+Built with Nuxt 4 (Vue 3), Vuetify 3 and npm.
+
 ## Project setup
 ```
-yarn install
+npm install
 ```
 
-### Compiles and hot-reloads for development
+### Dev server with hot reload
 ```
-yarn serve
-```
-
-### Compiles and minifies for production
-```
-yarn build
+npm run dev
 ```
 
-### Lints and fixes files
+### Production build
 ```
-yarn lint
+npm run build
+npm run preview
 ```
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
-
-### node version: 
-v22.17.1
+### node version
+v22.22.2 (see `.nvmrc`)
